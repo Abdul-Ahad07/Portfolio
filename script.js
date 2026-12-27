@@ -102,10 +102,8 @@
       if (f > 0.004) {
         var w = Math.min(1, f * 1.15);
         l.style.transform =
-          'translateY(' + (-22 * w).toFixed(1) + 'px) ' +
-          'scaleY(' + (1 + 0.55 * w).toFixed(3) + ') ' +
-          'skewX(' + (9 * w).toFixed(2) + 'deg) ' +
-          'rotate(' + (2.4 * w * (i % 2 ? 1 : -1)).toFixed(2) + 'deg)';
+          'translateY(' + (-13 * w).toFixed(1) + 'px) ' +
+          'scaleY(' + (1 + 0.12 * w).toFixed(3) + ')';
       } else if (l.style.transform) {
         l.style.transform = '';
       }
@@ -121,14 +119,14 @@
     if (heroBig && meltDisp) {
       var hr = heroBig.getBoundingClientRect();
       var hf = on ? Math.max(0, 1 - distToRect(hr) / 300) : 0;
-      meltDisp.setAttribute('scale', (hf * 95).toFixed(1));
+      meltDisp.setAttribute('scale', (hf * 62).toFixed(1));
       warpLetters(heroLetters, 260);
     }
 
     if (workBig && meltWorkDisp) {
       var wr = workBig.getBoundingClientRect();
       var wf = on ? Math.max(0, 1 - distToRect(wr) / 320) : 0;
-      meltWorkDisp.setAttribute('scale', (wf * 85).toFixed(1));
+      meltWorkDisp.setAttribute('scale', (wf * 56).toFixed(1));
       warpLetters(workLetters, 300);
     }
   }
