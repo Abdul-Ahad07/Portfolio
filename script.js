@@ -1,229 +1,135 @@
-const loader = document.querySelector(".loader");
-const loaderNumber = document.querySelector(".loader-number");
+/* Abdul Ahad — Creative Developer portfolio */
+(function () {
+  'use strict';
 
-let pageLoaded = document.readyState === "complete";
-let introStarted = false;
+  var $ = function (s) { return document.querySelector(s); };
 
-window.addEventListener("load", () => {
-  pageLoaded = true;
-}, { once: true });
+  /* ---------- preloader ---------- */
+  var preloader = $('#preloader');
+  var preCount = $('#preCount');
+  var preRing = $('#preRing');
+  var preArc = document.querySelector('.pre-arc');
+  var preHello = $('#preHello');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  function runPreloader() {
+    if (!preloader) { document.body.classList.add('loaded'); return; }
+    if (reduce) { preloader.classList.add('done'); return; }
 
-async function animateProgress(from, to, duration) {
-  const steps = to - from;
-  const delay = duration / steps;
+    var CIRC = 163;
+    var t0 = performance.now();
+    var DURATION = 2100;
 
-  for (let i = from + 1; i <= to; i++) {
-    loaderNumber.textContent = i + "%";
-    await sleep(delay);
-  }
-}
+    function frame(now) {
+      var p = Math.min(1, (now - t0) / DURATION);
+      var eased = 1 - Math.pow(1 - p, 2.2);
+      var pct = Math.min(99, Math.round(eased * 100));
 
-async function startIntro() {
-  if (introStarted) return;
+      preCount.textContent = pct + '%';
+      if (preArc) preArc.style.strokeDashoffset = String(CIRC * (1 - p));
 
-  introStarted = true;
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        preCount.textContent = '100%';
+        if (preArc) preArc.style.strokeDashoffset = '0';
+        preloader.classList.add('hello');
+        if (preHello) preHello.classList.add('show');
 
-  await animateProgress(0, 30, 1300);
-  await sleep(800);
-
-  await animateProgress(30, 65, 1700);
-  await sleep(1100);
-
-  await animateProgress(65, 90, 1300);
-
-  while (!pageLoaded) {
-    await sleep(150);
-  }
-
-  await animateProgress(90, 100, 800);
-  await sleep(450);
-
-  loader.classList.add("show-greeting");
-
-  await sleep(3900);
-
-  loader.classList.add("hide");
-
-  await sleep(1100);
-
-  loader.style.display = "none";
-}
-
-startIntro();
-
-const cursor = document.querySelector(".cursor");
-const dot = document.querySelector(".cursor-dot");
-
-const hasFinePointer = window.matchMedia(
-  "(hover: hover) and (pointer: fine)"
-).matches;
-
-if (hasFinePointer && cursor && dot) {
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let cursorX = mouseX;
-  let cursorY = mouseY;
-
-  window.addEventListener("mousemove", event => {
-    mouseX = event.clientX;
-    mouseY = event.clientY;
-
-    dot.style.left = mouseX + "px";
-    dot.style.top = mouseY + "px";
-  });
-
-  function animateCursor() {
-    cursorX += (mouseX - cursorX) * 0.16;
-    cursorY += (mouseY - cursorY) * 0.16;
-
-    cursor.style.left = cursorX + "px";
-    cursor.style.top = cursorY + "px";
-
-    requestAnimationFrame(animateCursor);
-  }
-
-  animateCursor();
-
-  document.querySelectorAll("a,button,.skill-row,.project-card").forEach(element => {
-    element.addEventListener("mouseenter", () => {
-      cursor.classList.add("active");
-    });
-
-    element.addEventListener("mouseleave", () => {
-      cursor.classList.remove("active");
-    });
-  });
-}
-
-const creative = document.querySelector(".creative");
-
-if (creative && hasFinePointer) {
-  creative.addEventListener("mousemove", event => {
-    const rect = creative.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-
-    const shiftX = (x - 0.5) * 18;
-    const shiftY = (y - 0.5) * 15;
-
-    creative.style.transform =
-      `scaleY(1.08) translate(${shiftX}px,${shiftY}px) skewX(${(x - 0.5) * 5}deg)`;
-
-    creative.style.textShadow =
-      `${(x - 0.5) * 9}px ${Math.sin(x * 8) * 5}px 0 rgba(160,135,90,.22),
-       ${Math.sin(y * 9) * -7}px ${(y - 0.5) * 7}px 0 rgba(0,0,0,.12)`;
-  });
-
-  creative.addEventListener("mouseleave", () => {
-    creative.style.transform = "scaleY(1.08)";
-    creative.style.textShadow = "none";
-  });
-}
-
-const menuBtn = document.querySelector(".menu-btn");
-const nav = document.querySelector(".navigation nav");
-
-function closeMenu() {
-  if (!menuBtn || !nav) return;
-
-  nav.classList.remove("open");
-  menuBtn.setAttribute("aria-expanded", "false");
-  menuBtn.setAttribute("aria-label", "Open menu");
-}
-
-if (menuBtn && nav) {
-  menuBtn.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
-    menuBtn.setAttribute(
-      "aria-label",
-      isOpen ? "Close menu" : "Open menu"
-    );
-  });
-
-  nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMenu();
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 560) closeMenu();
-  });
-}
-
-const revealElements = document.querySelectorAll(
-  ".portrait-card,.about-content,.skill-row,.project-card,.journal-item"
-);
-
-const prefersReducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
-if ("IntersectionObserver" in window && !prefersReducedMotion) {
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
+        setTimeout(function () {
+          preloader.classList.add('done');
+          document.body.classList.add('loaded');
+        }, 1150);
       }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- nav: dark after hero ---------- */
+  var nav = $('#nav');
+  var hero = $('#home');
+
+  function onScroll() {
+    if (!nav || !hero) return;
+    var past = window.scrollY > hero.offsetHeight - 80;
+    nav.classList.toggle('dark', past);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = $('#menuBtn');
+  var navLinks = $('#navLinks');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? '✕' : '☰';
     });
-  }, { threshold: 0.12 });
-
-  revealElements.forEach(element => {
-    element.style.opacity = "0";
-    element.style.transform = "translateY(25px)";
-    element.style.transition = "opacity .8s ease, transform .8s ease";
-
-    revealObserver.observe(element);
-  });
-
-  const revealStyle = document.createElement("style");
-  revealStyle.textContent = `
-    .visible{opacity:1!important;transform:translateY(0)!important}
-  `;
-
-  document.head.appendChild(revealStyle);
-}
-
-if (hasFinePointer && !prefersReducedMotion) {
-  document.querySelectorAll(".project-card").forEach(card => {
-    const visual = card.querySelector(".project-visual");
-
-    if (!visual) return;
-
-    card.addEventListener("mousemove", event => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-      visual.style.transform =
-        `perspective(900px) rotateX(${y * -3}deg) rotateY(${x * 3}deg) scale(.99)`;
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
     });
+  }
 
-    card.addEventListener("mouseleave", () => {
-      visual.style.transform = "";
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { obs.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- active nav link ---------- */
+  var sections = ['work', 'about', 'expertise', 'contact']
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+  var links = document.querySelectorAll('.nav-links a');
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var secObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (l) {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { secObs.observe(s); });
+  }
+
+  /* ---------- contact form -> WhatsApp ---------- */
+  var form = $('#contactForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#cName').value.trim();
+      var email = $('#cEmail').value.trim();
+      var msg = $('#cMsg').value.trim();
+      if (!name || !email || !msg) return;
+
+      var text = 'Hi Abdul Ahad, I\'m ' + name + '.\nEmail: ' + email + '\n\n' + msg;
+      window.open('https://wa.me/923144005234?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      form.reset();
     });
-  });
-}
+  }
 
-if (hasFinePointer) {
-  document.querySelectorAll(".skill-row").forEach(row => {
-    row.addEventListener("mousemove", event => {
-      const rect = row.getBoundingClientRect();
-      const x = event.clientX - rect.left;
+  /* ---------- footer year ---------- */
+  var yearEl = $('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      row.style.background =
-        `radial-gradient(circle at ${x}px 50%,#29251c 0%,#151515 45%,transparent 85%)`;
-    });
-
-    row.addEventListener("mouseleave", () => {
-      row.style.background = "";
-    });
-  });
-                                                            }
+  /* ---------- go ---------- */
+  if (document.readyState === 'complete') runPreloader();
+  else window.addEventListener('load', runPreloader);
+})();
