@@ -46,57 +46,124 @@
   }
 
 
-  /* ---------- melt (zig-zag) animation: only when the cursor touches the word ---------- */
+  /* ---------- cursor-driven melt: the word warps wherever the cursor is ---------- */
   var meltDisp = document.getElementById('meltDisp');
   var meltWorkDisp = document.getElementById('meltWorkDisp');
-  var meltRaf = {};
-
-  function meltTo(disp, key, from, to, dur) {
-    if (!disp || reduce) return;
-    if (meltRaf[key]) cancelAnimationFrame(meltRaf[key]);
-    var t0 = performance.now();
-    function frame(now) {
-      var p = Math.min(1, (now - t0) / dur);
-      var e = 1 - Math.pow(1 - p, 3);
-      disp.setAttribute('scale', String(from + (to - from) * e));
-      if (p < 1) meltRaf[key] = requestAnimationFrame(frame);
-    }
-    meltRaf[key] = requestAnimationFrame(frame);
-  }
-
   var heroBig = document.querySelector('.hero-big');
   var workBig = document.querySelector('.work-big');
 
-  function meltOnHover(el, disp, key, from, dur) {
-    if (!el || !disp) return;
-    el.addEventListener('pointerenter', function () {
-      meltTo(disp, key, from, 0, dur);
-    });
-  }
-  meltOnHover(heroBig, meltDisp, 'hero', 95, 1200);
-  meltOnHover(workBig, meltWorkDisp, 'work', 85, 1200);
+  var ptr = { x: -9999, y: -9999, active: false };
 
-  /* ---------- image hover: zoom at the cursor + colour ---------- */
+  window.addEventListener('pointermove', function (e) {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
+  }, { passive: true });
+  window.addEventListener('pointerdown', function (e) {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
+  }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches[0]) {
+      ptr.x = e.touches[0].clientX; ptr.y = e.touches[0].clientY; ptr.active = true;
+    }
+  }, { passive: true });
+  window.addEventListener('touchend', function () { ptr.active = false; }, { passive: true });
+  window.addEventListener('pointerleave', function () { ptr.active = false; });
+
+  function splitLetters(el) {
+    var text = (el.textContent || '').trim();
+    el.textContent = '';
+    var out = [];
+    for (var i = 0; i < text.length; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'ltr';
+      sp.textContent = text.charAt(i);
+      el.appendChild(sp);
+      out.push(sp);
+    }
+    return out;
+  }
+
+  var heroLetters = heroBig ? splitLetters(heroBig) : [];
+  var workLetters = workBig ? splitLetters(workBig) : [];
+
+  function distToRect(r) {
+    var cx = Math.max(r.left, Math.min(ptr.x, r.right));
+    var cy = Math.max(r.top, Math.min(ptr.y, r.bottom));
+    return Math.hypot(ptr.x - cx, ptr.y - cy);
+  }
+
+  function warpLetters(letters, radius) {
+    for (var i = 0; i < letters.length; i++) {
+      var l = letters[i];
+      var r = l.getBoundingClientRect();
+      var cx = r.left + r.width / 2;
+      var cy = r.top + r.height / 2;
+      var d = Math.hypot(ptr.x - cx, ptr.y - cy);
+      var f = Math.max(0, 1 - d / radius);
+      if (f > 0.004) {
+        var w = Math.min(1, f * 1.15);
+        l.style.transform =
+          'translateY(' + (-22 * w).toFixed(1) + 'px) ' +
+          'scaleY(' + (1 + 0.55 * w).toFixed(3) + ') ' +
+          'skewX(' + (9 * w).toFixed(2) + 'deg) ' +
+          'rotate(' + (2.4 * w * (i % 2 ? 1 : -1)).toFixed(2) + 'deg)';
+      } else if (l.style.transform) {
+        l.style.transform = '';
+      }
+    }
+  }
+
+  function meltLoop() {
+    requestAnimationFrame(meltLoop);
+    if (reduce) return;
+
+    var on = ptr.active;
+
+    if (heroBig && meltDisp) {
+      var hr = heroBig.getBoundingClientRect();
+      var hf = on ? Math.max(0, 1 - distToRect(hr) / 300) : 0;
+      meltDisp.setAttribute('scale', (hf * 95).toFixed(1));
+      warpLetters(heroLetters, 260);
+    }
+
+    if (workBig && meltWorkDisp) {
+      var wr = workBig.getBoundingClientRect();
+      var wf = on ? Math.max(0, 1 - distToRect(wr) / 320) : 0;
+      meltWorkDisp.setAttribute('scale', (wf * 85).toFixed(1));
+      warpLetters(workLetters, 300);
+    }
+  }
+  requestAnimationFrame(meltLoop);
+
+  /* ---------- image: colour + zoom at the cursor point (mouse + touch) ---------- */
   document.querySelectorAll('.wcard-img, .about-photo').forEach(function (box) {
     var img = box.querySelector('img');
     if (!img) return;
 
-    box.addEventListener('pointerenter', function (e) {
-      box.classList.add('zooming');
-      setOrigin(e);
-    });
-    box.addEventListener('pointermove', setOrigin);
-    box.addEventListener('pointerleave', function () {
-      box.classList.remove('zooming');
-      img.style.transformOrigin = '50% 50%';
-    });
-
-    function setOrigin(e) {
+    function setOrigin(clientX, clientY) {
       var r = box.getBoundingClientRect();
-      var x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
-      var y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+      var x = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+      var y = Math.max(0, Math.min(100, ((clientY - r.top) / r.height) * 100));
       img.style.transformOrigin = x.toFixed(1) + '% ' + y.toFixed(1) + '%';
     }
+    function on(x, y) { box.classList.add('zooming'); setOrigin(x, y); }
+    function off() {
+      box.classList.remove('zooming');
+      img.style.transformOrigin = '50% 50%';
+    }
+
+    box.addEventListener('pointerenter', function (e) { on(e.clientX, e.clientY); });
+    box.addEventListener('pointermove', function (e) { on(e.clientX, e.clientY); });
+    box.addEventListener('pointerleave', off);
+    box.addEventListener('pointercancel', off);
+
+    box.addEventListener('touchstart', function (e) {
+      var t = e.touches[0]; if (t) on(t.clientX, t.clientY);
+    }, { passive: true });
+    box.addEventListener('touchmove', function (e) {
+      var t = e.touches[0]; if (t) on(t.clientX, t.clientY);
+    }, { passive: true });
+    box.addEventListener('touchend', function () { setTimeout(off, 350); }, { passive: true });
+    box.addEventListener('touchcancel', off);
   });
 
   /* ---------- nav: dark after hero ---------- */

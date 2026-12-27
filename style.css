@@ -433,3 +433,11 @@ a.ccard:hover{border-color:var(--red);background:rgba(255,255,255,.03)}
   .tech-marquee{margin:0 -5vw 26px;padding:9px 0}
   .tech-track{font-size:9.5px;gap:18px}
 }
+
+/* ---------- letter spans for the cursor melt ---------- */
+.hero-big .ltr,
+.work-big .ltr{
+  display:inline-block;
+  will-change:transform;
+  transition:transform .18s cubic-bezier(.2,.8,.2,1);
+}
