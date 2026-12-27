@@ -39,7 +39,6 @@
         setTimeout(function () {
           preloader.classList.add('done');
           document.body.classList.add('loaded');
-          meltIn(meltDisp, 95, 0, 1700);
         }, 1150);
       }
     }
@@ -47,34 +46,58 @@
   }
 
 
-  /* ---------- melt animation (hero + work word) ---------- */
+  /* ---------- melt (zig-zag) animation: only when the cursor touches the word ---------- */
   var meltDisp = document.getElementById('meltDisp');
   var meltWorkDisp = document.getElementById('meltWorkDisp');
+  var meltRaf = {};
 
-  function meltIn(disp, from, to, dur) {
+  function meltTo(disp, key, from, to, dur) {
     if (!disp || reduce) return;
+    if (meltRaf[key]) cancelAnimationFrame(meltRaf[key]);
     var t0 = performance.now();
     function frame(now) {
       var p = Math.min(1, (now - t0) / dur);
       var e = 1 - Math.pow(1 - p, 3);
       disp.setAttribute('scale', String(from + (to - from) * e));
-      if (p < 1) requestAnimationFrame(frame);
+      if (p < 1) meltRaf[key] = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    meltRaf[key] = requestAnimationFrame(frame);
   }
 
+  var heroBig = document.querySelector('.hero-big');
   var workBig = document.querySelector('.work-big');
-  if (workBig && 'IntersectionObserver' in window) {
-    var workObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          meltIn(meltWorkDisp, 85, 0, 1500);
-          workObs.disconnect();
-        }
-      });
-    }, { threshold: 0.3 });
-    workObs.observe(workBig);
+
+  function meltOnHover(el, disp, key, from, dur) {
+    if (!el || !disp) return;
+    el.addEventListener('pointerenter', function () {
+      meltTo(disp, key, from, 0, dur);
+    });
   }
+  meltOnHover(heroBig, meltDisp, 'hero', 95, 1200);
+  meltOnHover(workBig, meltWorkDisp, 'work', 85, 1200);
+
+  /* ---------- image hover: zoom at the cursor + colour ---------- */
+  document.querySelectorAll('.wcard-img, .about-photo').forEach(function (box) {
+    var img = box.querySelector('img');
+    if (!img) return;
+
+    box.addEventListener('pointerenter', function (e) {
+      box.classList.add('zooming');
+      setOrigin(e);
+    });
+    box.addEventListener('pointermove', setOrigin);
+    box.addEventListener('pointerleave', function () {
+      box.classList.remove('zooming');
+      img.style.transformOrigin = '50% 50%';
+    });
+
+    function setOrigin(e) {
+      var r = box.getBoundingClientRect();
+      var x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      var y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+      img.style.transformOrigin = x.toFixed(1) + '% ' + y.toFixed(1) + '%';
+    }
+  });
 
   /* ---------- nav: dark after hero ---------- */
   var nav = $('#nav');
