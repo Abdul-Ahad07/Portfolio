@@ -39,10 +39,41 @@
         setTimeout(function () {
           preloader.classList.add('done');
           document.body.classList.add('loaded');
+          meltIn(meltDisp, 95, 0, 1700);
         }, 1150);
       }
     }
     requestAnimationFrame(frame);
+  }
+
+
+  /* ---------- melt animation (hero + work word) ---------- */
+  var meltDisp = document.getElementById('meltDisp');
+  var meltWorkDisp = document.getElementById('meltWorkDisp');
+
+  function meltIn(disp, from, to, dur) {
+    if (!disp || reduce) return;
+    var t0 = performance.now();
+    function frame(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      disp.setAttribute('scale', String(from + (to - from) * e));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var workBig = document.querySelector('.work-big');
+  if (workBig && 'IntersectionObserver' in window) {
+    var workObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          meltIn(meltWorkDisp, 85, 0, 1500);
+          workObs.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    workObs.observe(workBig);
   }
 
   /* ---------- nav: dark after hero ---------- */
