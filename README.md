@@ -1,28 +1,28 @@
-# Abdul Ahad — Creative Developer portfolio
+# Abdul Ahad — Creative Developer (3D portfolio)
 
-Personal portfolio website of Abdul Ahad (Developer & Designer), Bahawalpur, Pakistan.
+Live: https://abdul-ahad07.github.io/Portfolio/
 
-**Live:** https://abdul-ahad07.github.io/Portfolio/
+Built with the 3D website guide stack: Vite + React + TypeScript, Three.js with React Three Fiber
+for the 3D "CREATIVE" letters, Motion for UI animation, GSAP ScrollTrigger for the scroll story.
 
-## Sections
+## Scroll story
 
-- **Preloader** — 0% → 100% counter, then "Hello"
-- **Hero** — CREATIVE / DEVELOPER (melted display text), VISUALS · CODE · EXPERIENCE, scroll cue, rotating "LET'S WORK TOGETHER" badge
-- **About** — photo, "I BUILD DIGITAL WORLDS WHERE DESIGN MEETS CODE.", bio + stats
-- **Expertise** — Web Development, App Development, AI Agents, UI/UX Design
-- **Work** — 3 projects (ElectraMan, Mashriq by Ahmad, GenomeLab) with live links
-- **Contact** — Email / WhatsApp / Based in + form → opens WhatsApp with the message
-- **Footer**
+- 0% — hero: 3D voxel CREATIVE letters turned three-quarters, DEVELOPER, VISUALS · CODE · EXPERIENCE
+- 25% — Work: MILI AI (01, featured) + ElectraMan, Mashriq by Ahmad, GenomeLab (02–04)
+- 50% — exploded view: SCREEN (websites), KEYBOARD (Android apps), CHIP (AI tools)
+- 75% — Skills: Web Development, App Development, AI Agents, UI/UX Design
+- 100% — Contact: WhatsApp / Email
+
+The MILI AI link (https://abdul-ahad07.github.io/) appears only once, as the featured project card
+in the Work section.
 
 ## Files
 
-- `index.html` — page structure
-- `style.css` — styles (cream hero, dark sections, red accent, responsive)
-- `script.js` — preloader, nav, reveal animations, WhatsApp form
-- `assets/` — photo + project screenshots
+- `index.html` + `assets/` — the built site (GitHub Pages serves this)
+- `source/` — the Vite project source (`npm install`, `npm run build`)
 
 ## Update
 
-- **Photo:** replace `assets/photo.webp`
-- **Projects:** edit the `.wcard` links in the `#work` section
-- **Contact:** email / WhatsApp links in `#contact`
+- Text / links: `source/src/App.tsx`
+- 3D letters + scroll motion: `source/src/Scene.tsx`
+- `cd source && npm install && npm run build`, then copy `dist/` to the repo root
