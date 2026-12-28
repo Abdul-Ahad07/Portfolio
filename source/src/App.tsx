@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollState, pointerState } from './state';
+import { PROJECTS } from './projects';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,33 +18,18 @@ function hasWebGL() {
   }
 }
 
-/* plain SVG fallback when WebGL is missing */
 function Fallback() {
   return (
     <div className="scene fallback" aria-hidden="true">
-      <svg viewBox="0 0 600 240" width="min(86vw,720px)">
-        <text
-          x="300"
-          y="170"
-          textAnchor="middle"
-          fontFamily="Anton, Impact, sans-serif"
-          fontSize="150"
-          fill="#0e0d0b"
-          stroke="#c5b47e"
-          strokeWidth="2"
-        >
-          CREATIVE
-        </text>
+      <svg viewBox="0 0 400 300" width="min(80vw,560px)">
+        <circle cx="200" cy="150" r="70" fill="none" stroke="#C6FF3D" strokeWidth="3" />
+        <circle cx="200" cy="150" r="34" fill="#C6FF3D" opacity=".35" />
+        <rect x="70" y="60" width="120" height="76" rx="8" fill="#10160a" stroke="#C6FF3D" />
+        <rect x="220" y="170" width="120" height="76" rx="8" fill="#10160a" stroke="#C6FF3D" />
       </svg>
     </div>
   );
 }
-
-const PROJECTS = [
-  { n: '02', name: 'ElectraMan', meta: 'Ecommerce · 2025', href: 'https://abdul-ahad07.github.io/electraman.pk/' },
-  { n: '03', name: 'Mashriq by Ahmad', meta: 'Websites · 2025', href: 'https://abdul-ahad07.github.io/mashriqbyahmad/index.html' },
-  { n: '04', name: 'GenomeLab', meta: 'Tools · 2025', href: 'https://abdul-ahad07.github.io/genomelab.pk/' },
-];
 
 const SKILLS = [
   { name: 'Web Development', meta: 'HTML · CSS · JavaScript · Firebase' },
@@ -76,7 +62,7 @@ export default function App() {
       const p = Math.min(1, (now - t0) / DUR);
       setPct(Math.round(p * 100));
       if (p < 1) raf = requestAnimationFrame(tick);
-      else window.setTimeout(() => setPre(false), 500);
+      else window.setTimeout(() => setPre(false), 450);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -107,7 +93,7 @@ export default function App() {
     };
   }, [reduce]);
 
-  /* pointer -> 3D lean */
+  /* pointer -> camera lean */
   useEffect(() => {
     if (reduce) return;
     const onMove = (e: PointerEvent) => {
@@ -153,7 +139,9 @@ export default function App() {
       )}
 
       <header className="nav">
-        <a className="brand" href="#top">Abdul Ahad</a>
+        <a className="brand" href="#top">
+          ABDUL<span>.</span>AHAD
+        </a>
         <nav>
           <a href="#work">Work</a>
           <a href="#skills">Skills</a>
@@ -166,113 +154,66 @@ export default function App() {
         <section className="panel hero">
           <motion.div
             className="content"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
           >
-            <p className="eyebrow">BAHAWALPUR, PAKISTAN</p>
-            <h1>DEVELOPER</h1>
-            <p className="tags">
-              <span>VISUALS</span><i>•</i><span>CODE</span><i>•</i><span>EXPERIENCE</span>
-            </p>
+            <p className="eyebrow">CREATIVE DEVELOPER — BAHAWALPUR, PK</p>
+            <h1>
+              ABDUL
+              <br />
+              AHAD
+            </h1>
             <p className="lead">
-              Developer &amp; Designer — I build websites, Android apps and AI tools, end to end.
+              I build websites, Android apps and AI tools — from the first idea to launch.
             </p>
-            <div className="row">
-              <a className="btn primary" href="#work">See my work ↓</a>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* 25% — work */}
-        <section className="panel" id="work">
-          <motion.div
-            className="content"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ amount: 0.4 }}
-            transition={{ duration: 0.7 }}
-          >
-            <p className="eyebrow">01 — WORK</p>
-            <h2>Work that speaks.</h2>
-
-            <a
-              className="featured"
-              href="https://abdul-ahad07.github.io/"
-              target="_blank"
-              rel="noopener"
-            >
-              <span className="featured-badge">NEW</span>
-              <span className="featured-kicker"><i>01</i> FLAGSHIP PROJECT</span>
-              <strong>MILI AI</strong>
-              <span className="featured-desc">
-                My AI assistant app for Android &amp; Windows — try it live on my site.
-              </span>
-              <span className="featured-cta">
-                Open MILI AI <b>↗</b>
-              </span>
+            <a className="scroll-cue" href="#work">
+              Scroll to explore <b>↓</b>
             </a>
-
-            <ul className="list">
-              {PROJECTS.map((p) => (
-                <li key={p.name}>
-                  <a href={p.href} target="_blank" rel="noopener">
-                    <span className="num">{p.n}</span>
-                    <span className="name">{p.name}</span>
-                    <em>{p.meta}</em>
-                    <b>↗</b>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </motion.div>
         </section>
 
-        {/* 50% — exploded view */}
-        <section className="panel" id="parts">
-          <motion.div
-            className="content"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ amount: 0.4 }}
-            transition={{ duration: 0.7 }}
-          >
-            <p className="eyebrow">02 — WHAT I DO</p>
-            <h2>Three parts. One builder.</h2>
-            <div className="parts">
-              <div className="part">
-                <span>SCREEN</span>
-                <b>Websites</b>
-                <p>Fast, responsive front-ends with clean structure.</p>
+        {/* 4 work stops — the ring turns one card to the front at each */}
+        {PROJECTS.map((p, i) => (
+          <section className="panel work-panel" id={i === 0 ? 'work' : undefined} key={p.id}>
+            <motion.div
+              className="content"
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ amount: 0.4 }}
+              transition={{ duration: 0.7 }}
+            >
+              <p className="eyebrow">
+                {p.n} — {p.meta}
+              </p>
+              <h2>{p.name}</h2>
+              <p className="lead">{p.desc}</p>
+              <div className="row">
+                <a className="btn primary" href={p.href} target="_blank" rel="noopener">
+                  Open {p.name} <span>↗</span>
+                </a>
               </div>
-              <div className="part">
-                <span>KEYBOARD</span>
-                <b>Android apps</b>
-                <p>Built end to end — from idea to a working APK.</p>
-              </div>
-              <div className="part">
-                <span>CHIP</span>
-                <b>AI tools</b>
-                <p>AI agents and automations for real business work.</p>
-              </div>
-            </div>
-          </motion.div>
-        </section>
+              <p className="counter">
+                {p.n} / 04
+              </p>
+            </motion.div>
+          </section>
+        ))}
 
-        {/* 75% — skills */}
+        {/* skills */}
         <section className="panel" id="skills">
           <motion.div
             className="content"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ amount: 0.4 }}
             transition={{ duration: 0.7 }}
           >
-            <p className="eyebrow">03 — SKILLS</p>
+            <p className="eyebrow">05 — SKILLS</p>
             <h2>More than code.</h2>
             <ul className="list">
               {SKILLS.map((s) => (
-                <li key={s.name} className="static">
+                <li key={s.name}>
                   <span className="name">{s.name}</span>
                   <em>{s.meta}</em>
                 </li>
@@ -281,27 +222,27 @@ export default function App() {
           </motion.div>
         </section>
 
-        {/* 100% — contact */}
+        {/* contact */}
         <section className="panel" id="contact">
           <motion.div
             className="content"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ amount: 0.4 }}
             transition={{ duration: 0.7 }}
           >
-            <p className="eyebrow">04 — CONTACT</p>
+            <p className="eyebrow">06 — CONTACT</p>
             <h2>Let&apos;s create something meaningful.</h2>
             <p className="lead">
-              Have a project in mind, a question, or simply want to talk about an idea? I&apos;d love to
+              Have a project in mind, a question, or just want to talk about an idea? I&apos;d love to
               hear from you.
             </p>
             <div className="row">
               <a className="btn primary" href="https://wa.me/923144005234" target="_blank" rel="noopener">
-                WhatsApp me ↗
+                WhatsApp me <span>↗</span>
               </a>
               <a className="btn" href="mailto:abdulahad6217647@gmail.com">
-                Email ↗
+                Email <span>↗</span>
               </a>
             </div>
           </motion.div>

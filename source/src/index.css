@@ -1,56 +1,65 @@
 /* ==========================================================
-   Abdul Ahad — Creative Developer (3D)
-   cream #f1ece2 · ink #0e0d0b · gold #c5b47e
+   Abdul Ahad — Creative Developer (3D orbital portfolio)
+   obsidian #07080a · lime #C6FF3D · warm white #F2F4EF
    ========================================================== */
 
 :root{
-  --cream:#f1ece2;
-  --ink:#0e0d0b;
-  --ink-2:#5b564c;
-  --muted:#8a8374;
-  --gold:#c5b47e;
-  --line:rgba(14,13,11,.14);
+  --bg:#07080a;
+  --bg-2:#0c0f07;
+  --text:#F2F4EF;
+  --muted:#8E9782;
+  --lime:#C6FF3D;
+  --line:rgba(198,255,61,.18);
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--cream);
-  color:var(--ink);
+  background:var(--bg);
+  color:var(--text);
   font-family:'Inter',system-ui,-apple-system,sans-serif;
   font-size:16px;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(820px 520px at 78% 22%, rgba(198,255,61,.13), transparent 62%),
+    radial-gradient(700px 500px at 8% 85%, rgba(198,255,61,.06), transparent 60%);
+}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--gold);color:var(--ink)}
+::selection{background:var(--lime);color:#07080a}
 
-h1,h2,.eyebrow,.btn,.num,.brand{font-family:'Anton',Impact,sans-serif;font-weight:400}
+h1,h2,.eyebrow,.btn,.num,.brand,.counter{font-family:'Space Grotesk',system-ui,sans-serif}
 
 /* ---------- preloader ---------- */
 .preloader{
   position:fixed;inset:0;z-index:100;
-  background:var(--cream);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
 }
-.pre-count{font-family:'Anton',sans-serif;font-size:clamp(70px,15vw,190px);line-height:1}
+.pre-count{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(64px,14vw,180px);line-height:1;color:var(--text)}
 .pre-hello{
-  font-family:'Caveat',cursive;font-size:clamp(70px,14vw,170px);
-  position:absolute;animation:hello-in .4s ease both;
+  position:absolute;font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(64px,13vw,160px);color:var(--lime);
+  animation:hello-in .4s ease both;
 }
-@keyframes hello-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes hello-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 
 /* ---------- scroll progress ---------- */
-.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:20;background:rgba(14,13,11,.08)}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:20;background:rgba(198,255,61,.08)}
 .progress i{
   display:block;height:100%;width:100%;
-  background:var(--gold);
+  background:var(--lime);
   transform-origin:0 50%;transform:scaleX(0);
+  box-shadow:0 0 12px rgba(198,255,61,.7);
 }
 
-/* ---------- fixed 3D canvas behind the page ---------- */
+/* ---------- fixed 3D canvas ---------- */
 .scene{position:fixed;inset:0;z-index:0;pointer-events:none}
 .scene canvas{display:block;width:100%!important;height:100%!important}
 .scene.fallback{display:flex;align-items:center;justify-content:center}
@@ -60,120 +69,81 @@ h1,h2,.eyebrow,.btn,.num,.brand{font-family:'Anton',Impact,sans-serif;font-weigh
   position:fixed;top:0;left:0;right:0;z-index:10;
   display:flex;align-items:center;justify-content:space-between;gap:18px;
   padding:20px 6vw;
-  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
-  background:linear-gradient(to bottom, rgba(241,236,226,.92), rgba(241,236,226,0));
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  background:linear-gradient(to bottom, rgba(7,8,10,.85), rgba(7,8,10,0));
 }
-.brand{font-family:'Caveat',cursive;font-size:30px;letter-spacing:0;text-transform:none}
+.brand{font-weight:700;letter-spacing:.12em;font-size:15px}
+.brand span{color:var(--lime)}
 .nav nav{display:flex;gap:26px}
-.nav nav a{color:var(--ink-2);transition:color .2s}
-.nav nav a:hover{color:var(--ink)}
+.nav nav a{color:var(--muted);transition:color .2s}
+.nav nav a:hover{color:var(--lime)}
 
 /* ---------- page ---------- */
 main{position:relative;z-index:1}
-.panel{min-height:100vh;display:flex;align-items:flex-end;padding:8vh 6vw 10vh}
-.content{max-width:560px}
+.panel{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:14vh 6vw;
+}
+.content{max-width:470px}
 
-.eyebrow{font-size:11px;letter-spacing:.24em;color:var(--muted);margin:0 0 12px}
+.eyebrow{
+  font-size:11px;letter-spacing:.22em;color:var(--lime);
+  margin:0 0 14px;text-transform:uppercase;
+}
 h1{
-  font-size:clamp(46px,7.4vw,104px);
-  line-height:.95;letter-spacing:.01em;
-  margin:0 0 14px;
+  font-size:clamp(54px,8.6vw,120px);
+  line-height:.92;letter-spacing:-.01em;font-weight:700;
+  margin:0 0 20px;
 }
 h2{
-  font-size:clamp(32px,4.6vw,60px);
-  line-height:1.02;letter-spacing:.01em;
-  margin:0 0 22px;
+  font-size:clamp(34px,4.8vw,64px);
+  line-height:1.02;letter-spacing:-.01em;font-weight:600;
+  margin:0 0 20px;
 }
-.tags{
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  font-size:11px;letter-spacing:.22em;color:var(--ink-2);
-  margin:0 0 18px;
-}
-.tags i{font-style:normal;color:var(--gold)}
-.lead{color:var(--ink-2);font-size:15px;line-height:1.7;max-width:420px;margin:0 0 26px}
+.lead{color:var(--muted);font-size:15.5px;line-height:1.7;max-width:420px;margin:0 0 26px}
 
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
   padding:14px 24px;border-radius:99px;
-  border:1px solid var(--ink);
-  font-family:'Anton',sans-serif;font-weight:400;
-  font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--ink);background:transparent;
-  transition:background .2s,color .2s,transform .2s,border-color .2s;
+  border:1px solid var(--line);
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+  color:var(--text);background:rgba(12,15,7,.6);
+  transition:border-color .2s,background .2s,color .2s,transform .2s,box-shadow .2s;
   min-height:44px;
 }
-.btn:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
-.btn.primary{background:var(--ink);color:var(--cream)}
-.btn.primary:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn span{color:var(--lime);transition:color .2s}
+.btn:hover{border-color:var(--lime);transform:translateY(-2px);box-shadow:0 0 24px rgba(198,255,61,.22)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:#07080a;box-shadow:0 0 26px rgba(198,255,61,.35)}
+.btn.primary span{color:#07080a}
+.btn.primary:hover{background:#d6ff6a;color:#07080a}
 
-/* ---------- list (projects / skills) ---------- */
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list li{border-bottom:1px solid var(--line);transition:background .25s}
-.list li:hover{background:rgba(197,180,126,.18)}
-.list a,.list li.static{
-  display:flex;align-items:baseline;gap:14px;
-  padding:15px 4px;
-  transition:padding-left .25s,color .25s;
+.scroll-cue{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--line);padding-bottom:6px;
+  transition:color .2s,border-color .2s;
 }
-.list a:hover{padding-left:12px}
-.num{font-size:12px;letter-spacing:.14em;color:var(--gold)}
-.list .name{font-family:'Anton',sans-serif;font-size:19px;letter-spacing:.02em}
+.scroll-cue b{color:var(--lime);font-weight:400;animation:bob 1.6s ease-in-out infinite}
+.scroll-cue:hover{color:var(--text);border-color:var(--lime)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+.counter{margin:26px 0 0;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+
+/* ---------- skills list ---------- */
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{
+  display:flex;align-items:baseline;gap:14px;
+  padding:15px 4px;border-bottom:1px solid var(--line);
+  transition:background .25s,padding-left .25s;
+}
+.list li:hover{background:rgba(198,255,61,.06);padding-left:12px}
+.list .name{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600}
 .list em{
   font-style:normal;margin-left:auto;
   font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
 }
-.list b{color:var(--muted);font-weight:400}
-.list a:hover b{color:var(--ink)}
-
-/* ---------- featured MILI AI card ---------- */
-.featured{
-  position:relative;display:block;
-  margin:0 0 24px;padding:24px 24px 20px;
-  border:1px solid var(--ink);
-  border-radius:16px;
-  background:linear-gradient(135deg, rgba(197,180,126,.35), rgba(241,236,226,.9) 55%, #fff);
-  box-shadow:0 18px 40px -22px rgba(14,13,11,.5);
-  overflow:hidden;
-  transition:transform .25s ease, box-shadow .25s ease;
-}
-.featured:hover{transform:translateY(-3px);box-shadow:0 24px 50px -18px rgba(14,13,11,.55)}
-.featured-badge{
-  position:absolute;top:14px;right:16px;
-  padding:4px 10px;border-radius:99px;
-  background:var(--ink);color:var(--gold);
-  font-size:10px;letter-spacing:.16em;font-weight:700;
-  animation:badge-blink 1.8s ease-in-out infinite;
-}
-@keyframes badge-blink{0%,100%{opacity:1}50%{opacity:.5}}
-.featured-kicker{
-  display:flex;align-items:center;gap:8px;
-  font-size:10px;letter-spacing:.22em;color:var(--ink-2);margin-bottom:6px;
-}
-.featured-kicker i{font-style:normal;font-family:'Anton',sans-serif;font-size:12px}
-.featured strong{
-  display:block;font-family:'Anton',sans-serif;font-weight:400;
-  font-size:clamp(32px,4.4vw,54px);line-height:1;letter-spacing:.02em;
-  margin-bottom:8px;
-}
-.featured-desc{display:block;color:var(--ink-2);font-size:13.5px;line-height:1.55;max-width:360px}
-.featured-cta{
-  display:inline-flex;align-items:center;gap:8px;margin-top:14px;
-  padding:12px 22px;border-radius:99px;
-  background:var(--ink);color:var(--cream);
-  font-family:'Anton',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-  transition:background .2s,color .2s;
-}
-.featured-cta b{display:inline-block;transition:transform .2s}
-.featured:hover .featured-cta{background:var(--gold);color:var(--ink)}
-.featured:hover .featured-cta b{transform:translate(3px,-3px)}
-
-/* ---------- exploded-view labels ---------- */
-.parts{display:flex;flex-direction:column;gap:14px;margin-top:6px}
-.part{border-left:2px solid var(--gold);padding:4px 0 4px 16px}
-.part span{display:block;font-size:10px;letter-spacing:.22em;color:var(--ink-2);margin-bottom:4px}
-.part b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:20px;letter-spacing:.02em}
-.part p{margin:3px 0 0;color:var(--ink-2);font-size:13.5px;line-height:1.6}
 
 /* ---------- footer ---------- */
 .footer{
@@ -181,31 +151,28 @@ h2{
   padding:26px 6vw;
   border-top:1px solid var(--line);
   font-size:11.5px;letter-spacing:.08em;color:var(--muted);
-  background:rgba(241,236,226,.9);
+  background:rgba(7,8,10,.85);
   backdrop-filter:blur(8px);
 }
 .footer .links{display:flex;gap:18px}
-.footer a:hover{color:var(--ink)}
+.footer a:hover{color:var(--lime)}
 
 /* ==========================================================
-   MOBILE — 3D letters above, text below
+   MOBILE — ring above, text below
    ========================================================== */
 @media (max-width:767px){
   .nav{padding:14px 5vw;font-size:10.5px}
   .nav nav{gap:14px}
-  .brand{font-size:26px}
+  .brand{font-size:13px}
 
-  .panel{padding:56vh 5vw 9vh}
+  .panel{align-items:flex-end;padding:54vh 5vw 9vh}
   .content{max-width:none}
-  h1{font-size:clamp(40px,13vw,64px)}
-  h2{font-size:clamp(28px,8vw,40px)}
+  h1{font-size:clamp(44px,15vw,72px)}
+  h2{font-size:clamp(30px,8.4vw,44px)}
   .lead{font-size:14.5px}
-  .list .name{font-size:17px}
+  .list .name{font-size:16px}
   .list em{font-size:9.5px}
   .btn{padding:12px 18px;font-size:11.5px}
-  .featured{padding:18px 16px 16px;margin-bottom:18px}
-  .featured-desc{font-size:12.5px}
-  .featured-cta{padding:10px 16px;font-size:11px}
   .footer{flex-direction:column;align-items:flex-start;gap:10px}
 }
 

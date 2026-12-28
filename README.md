@@ -1,28 +1,31 @@
-# Abdul Ahad — Creative Developer (3D portfolio)
+# Abdul Ahad — Creative Developer (3D orbital portfolio)
 
 Live: https://abdul-ahad07.github.io/Portfolio/
 
-Built with the 3D website guide stack: Vite + React + TypeScript, Three.js with React Three Fiber
-for the 3D "CREATIVE" letters, Motion for UI animation, GSAP ScrollTrigger for the scroll story.
+Vite + React + TypeScript · Three.js + React Three Fiber · Motion · GSAP ScrollTrigger.
 
-## Scroll story
+## The idea
 
-- 0% — hero: 3D voxel CREATIVE letters turned three-quarters, DEVELOPER, VISUALS · CODE · EXPERIENCE
-- 25% — Work: MILI AI (01, featured) + ElectraMan, Mashriq by Ahmad, GenomeLab (02–04)
-- 50% — exploded view: SCREEN (websites), KEYBOARD (Android apps), CHIP (AI tools)
-- 75% — Skills: Web Development, App Development, AI Agents, UI/UX Design
-- 100% — Contact: WhatsApp / Email
+A glowing core sits in the middle of a ring of 4 project cards in 3D space.
+Scrolling turns the ring: each project comes to the front one by one.
 
-The MILI AI link (https://abdul-ahad07.github.io/) appears only once, as the featured project card
-in the Work section.
+- Hero — name, tagline, ring turned slightly, core glowing
+- 01 MILI AI — the featured card (links to https://abdul-ahad07.github.io/)
+- 02 ElectraMan
+- 03 Mashriq by Ahmad
+- 04 GenomeLab
+- 05 Skills — Web Development, App Development, AI Agents, UI/UX Design
+- 06 Contact — WhatsApp / Email
+
+Cards are clickable (hover grows the card). The camera leans with the mouse.
 
 ## Files
 
-- `index.html` + `assets/` — the built site (GitHub Pages serves this)
+- `index.html` + `assets/` + `work-*.jpg` — the built site (GitHub Pages serves this)
 - `source/` — the Vite project source (`npm install`, `npm run build`)
 
 ## Update
 
-- Text / links: `source/src/App.tsx`
-- 3D letters + scroll motion: `source/src/Scene.tsx`
+- Text, links, project list: `source/src/App.tsx` and `source/src/projects.ts`
+- 3D ring, core, camera: `source/src/Scene.tsx`
 - `cd source && npm install && npm run build`, then copy `dist/` to the repo root
